@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}Error {{ code }}{% endblock %}{% block heading %}Access Notice{% endblock %}{% block content %}<div class="panel error-page"><div class="eyebrow">REQUEST COULD NOT BE COMPLETED</div><h1>{{ code }}</h1><p>{{ message }}</p><a class="btn primary" href="{{ url_for('dashboard') }}">BACK TO DASHBOARD</a></div>{% endblock %}

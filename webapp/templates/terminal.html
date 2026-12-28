@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Live Terminal{% endblock %}{% block heading %}Live Terminal{% endblock %}{% block content %}
+<div class="page-intro terminal-intro"><div><div class="eyebrow">REAL-TIME SYSTEM STREAM</div><h1>Live <span>Terminal</span></h1><p class="muted">Match joins, like delivery, account status and runner events in one live feed.</p></div><div class="terminal-actions"><span class="live-pill"><span class="pulse-dot"></span> STREAMING</span><button class="btn ghost-outline" id="terminal-pause">PAUSE</button><button class="btn ghost-outline" id="terminal-clear">CLEAR VIEW</button></div></div>
+<div class="terminal-toolbar panel">
+  <div class="terminal-filter-group" role="group" aria-label="Filter terminal messages">
+    <button class="filter-chip active" data-log-filter="all">ALL</button>
+    <button class="filter-chip" data-log-filter="success">OK / SUCCESS</button>
+    <button class="filter-chip" data-log-filter="error">ERROR</button>
+    <button class="filter-chip" data-log-filter="warning">WARNING</button>
+    <button class="filter-chip" data-log-filter="info">INFO</button>
+  </div>
+  <input id="terminal-search" class="search-input terminal-search" type="search" placeholder="Search logs / UID / message…" aria-label="Search logs">
+  <button class="btn ghost-outline" id="terminal-export" type="button">EXPORT LOGS</button>
+</div>
+<div class="terminal-stats"><div><small>RUN</small><b id="term-run">—</b></div><div><small>STATUS</small><b id="term-status">WAITING</b></div><div><small>LIKES SENT</small><b id="term-likes">0</b></div><div><small>JOINED</small><b id="term-joined">0</b></div><div><small>POINTS</small><b id="term-points">0</b></div></div>
+<div class="terminal-window"><div class="terminal-top"><div class="terminal-lights"><i></i><i></i><i></i></div><b>MASTER // CRAFTLAND SYSTEM CONSOLE</b><span id="terminal-connection">CONNECTING</span></div><div class="terminal-output" id="terminal-output"><div class="terminal-welcome"><b>MASTER OFFICIAL</b><span>Live event stream initialized. Waiting for runner output…</span></div></div><div class="terminal-bottom"><span><i class="pulse-dot"></i> LIVE OUTPUT</span><span id="terminal-clock">--:--:--</span><span>VIEW ONLY · SERVER LOGS PRESERVED</span></div></div>
+<script>window.CRAFTLAND_TERMINAL_URL={{ url_for('terminal_api')|tojson }};</script>{% endblock %}
